@@ -220,39 +220,52 @@ export default function Home() {
       {/* CATEGORIES */}
       <section id="categories" className="mx-auto max-w-6xl px-4 py-12 bg-gradient-to-b from-yellow-50 to-red-50 rounded-3xl">
         <SectionTitle title="Danh mục nhanh" desc="Chọn theo nhu cầu: cao cấp, doanh nghiệp, tiết kiệm…" />
-        <div className="mt-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
-          {categories.map((c, idx) => (
-            <button
-  key={c.title}
-  onClick={() => setQ(c.title)}
-  className="group relative text-left rounded-3xl border border-black/10 bg-white p-5
-             shadow-[0_10px_30px_-20px_rgba(0,0,0,0.35)]
-             hover:-translate-y-1 hover:shadow-[0_22px_60px_-35px_rgba(0,0,0,0.45)]
-             hover:border-red-200 transition"
->
-  {/* badge */}
-  {c.tag && (
-    <span className="absolute right-4 top-4 rounded-full bg-red-600/90 px-2.5 py-1 text-[10px] font-semibold text-white">
-      {c.tag}
-    </span>
-  )}
+       {/* VIDEO YOUTUBE */}
+<div className="mt-7 flex justify-center">
+  <iframe
+    className="w-full max-w-3xl h-[400px] rounded-3xl shadow-lg"
+    src="https://www.youtube.com/embed/3SamcU1mJz0"
+    title="Video giới thiệu"
+    allowFullScreen
+  ></iframe>
+</div>
 
-  {/* icon */}
-  <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-red-50 to-amber-50
-                  border border-black/10 flex items-center justify-center text-xl">
-    {c.icon}
-  </div>
+{/* GRID DANH MỤC */}
+<div className="mt-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+  {categories.map((c) => (
+    <button
+      key={c.title}
+      onClick={() => setQ(c.title)}
+      className="group relative text-left rounded-3xl border border-black/10 bg-white p-5
+                 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.35)]
+                 hover:-translate-y-1 hover:shadow-[0_22px_60px_-35px_rgba(0,0,0,0.45)]
+                 hover:border-red-200 transition"
+    >
+      {/* badge */}
+      {"tag" in c && c.tag && (
+        <span className="absolute right-4 top-4 rounded-full bg-red-600/90 px-2.5 py-1 text-[10px] font-semibold text-white">
+          {c.tag}
+        </span>
+      )}
 
-  <div className="mt-4 text-sm font-semibold">{c.title}</div>
-  <div className="mt-1 text-xs text-gray-500">{c.desc}</div>
+      {/* icon */}
+      <div
+        className="h-12 w-12 rounded-2xl bg-gradient-to-br from-red-50 to-amber-50
+                   border border-black/10 flex items-center justify-center text-xl"
+      >
+        {"icon" in c ? c.icon : "🎁"}
+      </div>
 
-  <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-red-600">
-    Xem sản phẩm
-    <span className="transition group-hover:translate-x-1">→</span>
-  </div>
-</button>
-          ))}
-        </div>
+      <div className="mt-4 text-sm font-semibold">{c.title}</div>
+      <div className="mt-1 text-xs text-gray-500">{c.desc}</div>
+
+      <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-red-600">
+        Xem sản phẩm
+        <span className="transition group-hover:translate-x-1">→</span>
+      </div>
+    </button>
+  ))}
+</div>
       </section>
 
       {/* PROMO */}
